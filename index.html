@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rare Earths & Geopolitics — MUN Committee</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --dark: #0a1f12;
+    --mid: #12301e;
+    --panel: #152a1e;
+    --border: #1e4030;
+    --accent: #2ecc71;
+    --gold: #c9a84c;
+    --gold-light: #f0d080;
+    --text: #e8f0eb;
+    --muted: #7a9a85;
+    --gov: #2d8a52;
+    --corp: #1a6a9a;
+    --act: #9a7a1a;
+    --gov-bg: #0d2e1c;
+    --corp-bg: #0d1e30;
+    --act-bg: #2e2008;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Background texture */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 20% 10%, rgba(46,204,113,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 80% at 80% 80%, rgba(201,168,76,0.05) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* HEADER */
+  header {
+    position: relative;
+    z-index: 1;
+    border-bottom: 1px solid var(--border);
+    background: rgba(10,31,18,0.95);
+    backdrop-filter: blur(10px);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    height: 72px;
+  }
+
+  .logo-icon {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    border: 1.5px solid var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+    background: var(--mid);
+  }
+
+  .logo-text {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+
+  .logo-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  .logo-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1;
+  }
+
+  .header-right {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .stat-pill {
+    font-size: 0.7rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .stat-pill span {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 4.5rem 2rem 3rem;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid var(--gold);
+    border-radius: 100px;
+    padding: 0.35rem 1rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 900;
+    line-height: 1.15;
+    margin-bottom: 1rem;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--accent);
+  }
+
+  .hero p {
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+
+  /* SEARCH */
+  .search-wrap {
+    position: relative;
+    max-width: 520px;
+    margin: 0 auto;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+
+  .search-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.6rem;
+    font-weight: 600;
+  }
+
+  .search-box {
+    display: flex;
+    align-items: center;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 0 1.2rem;
+    transition: border-color 0.2s;
+  }
+
+  .search-box:focus-within {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(46,204,113,0.1);
+  }
+
+  .search-icon {
+    color: var(--muted);
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  #searchInput {
+    background: none;
+    border: none;
+    outline: none;
+    color: var(--text);
+    font-size: 1rem;
+    font-family: 'DM Sans', sans-serif;
+    padding: 1rem 0.8rem;
+    width: 100%;
+    caret-color: var(--accent);
+  }
+
+  #searchInput::placeholder { color: var(--muted); }
+
+  /* RESULTS */
+  #results {
+    position: relative;
+    z-index: 1;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 1.5rem 4rem;
+  }
+
+  /* BLOCS */
+  .bloc-section { margin-bottom: 2.5rem; }
+
+  .bloc-header {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .bloc-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .bloc-title {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .bloc-count {
+    margin-left: auto;
+    font-size: 0.65rem;
+    color: var(--muted);
+  }
+
+  /* CARD */
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 1rem;
+    transition: border-color 0.2s, transform 0.2s;
+    cursor: pointer;
+    animation: fadeUp 0.4s ease both;
+  }
+
+  .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.1rem 1.3rem;
+  }
+
+  .card-emoji {
+    font-size: 1.4rem;
+    flex-shrink: 0;
+    width: 44px; height: 44px;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--mid);
+    border-radius: 10px;
+  }
+
+  .card-meta { flex: 1; min-width: 0; }
+
+  .card-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .card-tagline {
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-style: italic;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .card-toggle {
+    font-size: 0.7rem;
+    color: var(--accent);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    transition: gap 0.2s;
+  }
+
+  .card.open .card-toggle { color: var(--muted); }
+
+  .card-body {
+    display: none;
+    border-top: 1px solid var(--border);
+    padding: 1.3rem;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    background: rgba(0,0,0,0.2);
+  }
+
+  .card.open .card-body { display: grid; }
+
+  .field { display: flex; flex-direction: column; gap: 0.35rem; }
+  .field.full { grid-column: 1 / -1; }
+
+  .field-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  .field-value {
+    font-size: 0.85rem;
+    color: #c8ddd0;
+    line-height: 1.6;
+  }
+
+  .key-fact {
+    grid-column: 1 / -1;
+    background: rgba(201,168,76,0.08);
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 8px;
+    padding: 0.9rem 1rem;
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    margin-top: 0.3rem;
+  }
+
+  .key-fact-star { font-size: 1rem; flex-shrink: 0; margin-top: 1px; }
+
+  .key-fact-content {}
+
+  .key-fact-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+  }
+
+  .key-fact-text {
+    font-size: 0.83rem;
+    color: #d4c080;
+    line-height: 1.6;
+  }
+
+  /* EMPTY STATE */
+  .empty {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: var(--muted);
+    animation: fadeUp 0.3s ease;
+  }
+
+  .empty-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+  .empty h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--text); margin-bottom: 0.5rem; }
+  .empty p { font-size: 0.85rem; }
+
+  /* ALL DELEGATES VIEW */
+  #allView { }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* FOOTER */
+  footer {
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .card-body { grid-template-columns: 1fr; }
+    .field.full { grid-column: 1; }
+    .key-fact { grid-column: 1; }
+    header { padding: 0 1rem; }
+    .hero { padding: 3rem 1.2rem 2rem; }
+    #results { padding: 0 1rem 3rem; }
+    .header-right { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-icon">🌍</div>
+  <div class="logo-text">
+    <span class="logo-label">UN Environment Assembly · MUN</span>
+    <span class="logo-title">Rare Earths & Geopolitics</span>
+  </div>
+  <div class="header-right">
+    <div class="stat-pill"><span>18</span> Delegates</div>
+    <div class="stat-pill"><span>3</span> Blocs</div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-tag">🔍 &nbsp; Session 2025</div>
+  <h1>Find your <em>role</em><br>in the committee</h1>
+  <p>Search your assigned country, company, or organization to find your character's background, interests, strategy, and key facts to prepare for the debate.</p>
+
+  <div class="search-wrap">
+    <div class="search-label">🔎 &nbsp; Search your delegate</div>
+    <div class="search-box">
+      <span class="search-icon">◎</span>
+      <input type="text" id="searchInput" placeholder="Type a name, country, or company..." autocomplete="off" spellcheck="false">
+    </div>
+  </div>
+</div>
+
+<div id="results">
+  <div id="allView"></div>
+  <div id="searchView" style="display:none"></div>
+</div>
+
+<footer>
+  18 delegates &nbsp;·&nbsp; 3 blocs &nbsp;·&nbsp; Data loaded from delegates.json &nbsp;·&nbsp; UN Environment Assembly MUN
+</footer>
+
+<script>
+let delegates = [];
+
+async function loadData() {
+  try {
+    const res = await fetch('delegates.json');
+    delegates = await res.json();
+    renderAll();
+  } catch(e) {
+    document.getElementById('allView').innerHTML = `<div class="empty"><div class="empty-icon">⚠️</div><h3>Could not load delegate data</h3><p>Make sure delegates.json is in the same folder as this file.</p></div>`;
+  }
+}
+
+function getBlocStyle(bloc) {
+  if (bloc.includes('Nations') || bloc.includes('Governments')) return { color: '#2d8a52', bg: '#0d2e1c' };
+  if (bloc.includes('Technology')) return { color: '#1a6a9a', bg: '#0d1e30' };
+  return { color: '#9a7a1a', bg: '#2e2008' };
+}
+
+function makeCard(d, idx) {
+  const s = getBlocStyle(d.bloc);
+  return `
+    <div class="card" id="card-${idx}" onclick="toggleCard(${idx})">
+      <div class="card-header">
+        <div class="card-emoji">${d.emoji}</div>
+        <div class="card-meta">
+          <div class="card-name">${d.name}</div>
+          <div class="card-tagline">"${d.tagline}"</div>
+        </div>
+        <div class="card-toggle" id="toggle-${idx}">VIEW ROLE ▾</div>
+      </div>
+      <div class="card-body" id="body-${idx}">
+        <div class="field full">
+          <div class="field-label">Representative</div>
+          <div class="field-value">${d.representative}</div>
+        </div>
+        <div class="field">
+          <div class="field-label">Interests & Goals</div>
+          <div class="field-value">${d.interests}</div>
+        </div>
+        <div class="field">
+          <div class="field-label">Strategy in Committee</div>
+          <div class="field-value">${d.strategy}</div>
+        </div>
+        <div class="field full">
+          <div class="field-label">Ideology</div>
+          <div class="field-value">${d.ideology}</div>
+        </div>
+        <div class="key-fact">
+          <div class="key-fact-star">★</div>
+          <div class="key-fact-content">
+            <div class="key-fact-label">Key Fact for Your Preparation</div>
+            <div class="key-fact-text">${d.key_fact}</div>
+          </div>
+        </div>
+      </div>
+    </div>`;
+}
+
+function toggleCard(idx) {
+  const card = document.getElementById(`card-${idx}`);
+  const toggle = document.getElementById(`toggle-${idx}`);
+  const isOpen = card.classList.contains('open');
+  card.classList.toggle('open');
+  toggle.textContent = isOpen ? 'VIEW ROLE ▾' : 'HIDE ▴';
+}
+
+function groupByBloc(list) {
+  const groups = {};
+  list.forEach(d => {
+    if (!groups[d.bloc]) groups[d.bloc] = [];
+    groups[d.bloc].push(d);
+  });
+  return groups;
+}
+
+function renderAll() {
+  const groups = groupByBloc(delegates);
+  let html = '';
+  Object.entries(groups).forEach(([bloc, items]) => {
+    const s = getBlocStyle(bloc);
+    html += `<div class="bloc-section">
+      <div class="bloc-header">
+        <div class="bloc-dot" style="background:${s.color}"></div>
+        <div class="bloc-title">${bloc}</div>
+        <div class="bloc-count">${items.length} delegates</div>
+      </div>`;
+    items.forEach(d => {
+      const idx = delegates.indexOf(d);
+      html += makeCard(d, idx);
+    });
+    html += `</div>`;
+  });
+  document.getElementById('allView').innerHTML = html;
+}
+
+function renderSearch(query) {
+  const q = query.toLowerCase().trim();
+  const matches = delegates.filter(d => {
+    const combined = [d.name, d.representative, d.bloc, d.tagline, ...d.search_terms].join(' ').toLowerCase();
+    return combined.includes(q);
+  });
+
+  if (matches.length === 0) {
+    document.getElementById('searchView').innerHTML = `
+      <div class="empty">
+        <div class="empty-icon">🔍</div>
+        <h3>No delegate found</h3>
+        <p>Try searching by country name, company, activist role, or bloc (Nations, Technology, Activists).</p>
+      </div>`;
+    return;
+  }
+
+  const groups = groupByBloc(matches);
+  let html = '';
+  Object.entries(groups).forEach(([bloc, items]) => {
+    const s = getBlocStyle(bloc);
+    html += `<div class="bloc-section">
+      <div class="bloc-header">
+        <div class="bloc-dot" style="background:${s.color}"></div>
+        <div class="bloc-title">${bloc}</div>
+        <div class="bloc-count">${items.length} result${items.length > 1 ? 's' : ''}</div>
+      </div>`;
+    items.forEach(d => {
+      const idx = delegates.indexOf(d);
+      // Auto-open single result
+      const autoOpen = matches.length === 1;
+      html += makeCard(d, idx);
+    });
+    html += `</div>`;
+  });
+  document.getElementById('searchView').innerHTML = html;
+
+  // Auto-open if only one result
+  if (matches.length === 1) {
+    setTimeout(() => {
+      const idx = delegates.indexOf(matches[0]);
+      const card = document.getElementById(`card-${idx}`);
+      const toggle = document.getElementById(`toggle-${idx}`);
+      if (card) { card.classList.add('open'); toggle.textContent = 'HIDE ▴'; }
+    }, 50);
+  }
+}
+
+document.getElementById('searchInput').addEventListener('input', function() {
+  const q = this.value.trim();
+  const allView = document.getElementById('allView');
+  const searchView = document.getElementById('searchView');
+  if (q.length === 0) {
+    allView.style.display = '';
+    searchView.style.display = 'none';
+  } else {
+    allView.style.display = 'none';
+    searchView.style.display = '';
+    renderSearch(q);
+  }
+});
+
+loadData();
+</script>
+
+</body>
+</html>
